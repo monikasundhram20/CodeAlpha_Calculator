@@ -1,0 +1,397 @@
+:root {
+  --bg-page: #0f172a;
+  --bg-gradient-1: rgba(99, 102, 241, 0.25);
+  --bg-gradient-2: rgba(14, 165, 233, 0.2);
+  --surface: rgba(15, 23, 42, 0.82);
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --display-bg: rgba(2, 6, 23, 0.5);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --key-bg: rgba(30, 41, 59, 0.9);
+  --key-hover: rgba(51, 65, 85, 0.95);
+  --key-func-bg: rgba(51, 65, 85, 0.72);
+  --key-func-hover: rgba(71, 85, 105, 0.9);
+  --key-func-text: #e2e8f0;
+  --op-bg: rgba(99, 102, 241, 0.18);
+  --op-hover: rgba(99, 102, 241, 0.32);
+  --op-text: #a5b4fc;
+  --equals-bg: linear-gradient(135deg, #6366f1, #4f46e5);
+  --equals-hover: linear-gradient(135deg, #818cf8, #6366f1);
+  --equals-text: #ffffff;
+  --shadow: 0 24px 60px -12px rgba(2, 6, 23, 0.65);
+  --ring: rgba(99, 102, 241, 0.55);
+  --danger: #f87171;
+}
+
+[data-theme="light"] {
+  --bg-page: #eef2ff;
+  --bg-gradient-1: rgba(99, 102, 241, 0.18);
+  --bg-gradient-2: rgba(56, 189, 248, 0.18);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-border: rgba(15, 23, 42, 0.08);
+  --display-bg: rgba(241, 245, 249, 0.9);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --key-bg: #ffffff;
+  --key-hover: #f1f5f9;
+  --key-func-bg: #e2e8f0;
+  --key-func-hover: #cbd5e1;
+  --key-func-text: #1e293b;
+  --op-bg: rgba(99, 102, 241, 0.12);
+  --op-hover: rgba(99, 102, 241, 0.22);
+  --op-text: #4338ca;
+  --equals-bg: linear-gradient(135deg, #4f46e5, #6366f1);
+  --equals-hover: linear-gradient(135deg, #4338ca, #4f46e5);
+  --equals-text: #ffffff;
+  --shadow: 0 24px 50px -16px rgba(15, 23, 42, 0.18);
+  --ring: rgba(79, 70, 229, 0.45);
+  --danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 15% 20%, var(--bg-gradient-1), transparent 42%),
+    radial-gradient(circle at 85% 80%, var(--bg-gradient-2), transparent 42%),
+    var(--bg-page);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 720px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 368px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.65rem;
+  background: var(--key-bg);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.icon-btn:hover {
+  background: var(--key-hover);
+  color: var(--text-primary);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn:focus-visible,
+.key:focus-visible,
+.clear-history:focus-visible,
+.history-item:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+.display {
+  background: var(--display-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 1rem;
+  padding: 1.15rem 1.1rem 1rem;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.expression {
+  width: 100%;
+  text-align: right;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+  color: var(--text-primary);
+  transition: font-size 0.15s ease;
+}
+
+.expression.compact {
+  font-size: 1.45rem;
+}
+
+.expression.error {
+  color: var(--danger);
+  font-size: 1.35rem;
+}
+
+.preview {
+  min-height: 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.preview.error {
+  color: var(--danger);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+}
+
+.key {
+  height: 60px;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.95rem;
+  background: var(--key-bg);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+}
+
+.key:hover {
+  background: var(--key-hover);
+}
+
+.key:active,
+.key.pressed {
+  transform: scale(0.95);
+}
+
+.key-func {
+  background: var(--key-func-bg);
+  color: var(--key-func-text);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.key-func:hover {
+  background: var(--key-func-hover);
+}
+
+.key-op {
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.key-op:hover {
+  background: var(--op-hover);
+}
+
+.key-equals {
+  background: var(--equals-bg);
+  color: var(--equals-text);
+  border-color: transparent;
+  font-size: 1.5rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+}
+
+.key-equals:hover {
+  background: var(--equals-hover);
+}
+
+.hint {
+  margin-top: 0.9rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.history-panel {
+  width: 280px;
+  max-height: 556px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+}
+
+.history-panel[hidden] {
+  display: none;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.history-header h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.clear-history {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.45rem;
+}
+
+.clear-history:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.history-item {
+  width: 100%;
+  text-align: right;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.75rem;
+  background: var(--display-bg);
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.history-item:hover {
+  background: var(--key-hover);
+}
+
+.history-expr {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+  word-break: break-all;
+}
+
+.history-res {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.history-empty {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 720px) {
+  .app {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .history-panel {
+    width: 100%;
+    max-width: 368px;
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 400px) {
+  .calculator {
+    padding: 1rem;
+    border-radius: 1.25rem;
+  }
+
+  .key {
+    height: 54px;
+    font-size: 1.15rem;
+  }
+
+  .expression {
+    font-size: 1.75rem;
+  }
+}
